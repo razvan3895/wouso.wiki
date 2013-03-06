@@ -1,6 +1,6 @@
 # About
 
-WoUSO is an educational browser game, aiming at helping the students learn in a fun way.
+WoUSO is an educational browser game, aiming at helping the students learn in a fun way. It is developed in Python using the Django framework and consists of a core: accounting, messaging, scoring and magic and modular plug-in games such as: Question of the Day, Challenge and Quest.
 
 ## Performance improvements
 
