@@ -12,3 +12,13 @@ Required knowledge:
 * Python unittest
 
 Skill level: Intermediate
+
+## Code refactoring
+
+This idea requires patience and attention to details. We want to refactor our code base to use Generic Class based Views (from django 1.3) and also move logic code from views to models. Other stuff needing to be refactored is magic processing, and the badges/levels system.
+
+Required knowledge:
+* Django
+* Python unittest
+
+Skill level: Intermediate
