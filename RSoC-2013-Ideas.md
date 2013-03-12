@@ -25,7 +25,7 @@ Skill level: Intermediate
 
 ## Contact us
 
-For more information about the project and to discuss the problems and your proposed solutionas, get in touch at:
+For more information about the project and to discuss the problems and your proposed solutions, get in touch at:
 
 wouso (at) rosedu.org
 wouso-dev (at) lists.rosedu.org
