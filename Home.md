@@ -1,5 +1,9 @@
 Welcome to the wouso wiki!
 
+# API
+
+Read our api docs here: http://wouso.rosedu.org/api/. Request an API key by emailing us.
+
 # Team
 
 Project Manager: [@alexef](https://github.com/alexef)
