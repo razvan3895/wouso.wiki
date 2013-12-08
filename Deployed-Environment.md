@@ -1,8 +1,9 @@
+# Deployed Environment
 Currently, the WoUSO framework is used for the Introduction to Operating Systems class (USO, 1st year) (https://wouso.cs.pub.ro/) and the Operating Systems class (SO, 3rd year) (https://woso.cs.pub.ro/).
 
 The server in use is `wouso.cs.pub.ro`. It uses nginx and MySQL.
 
-# Server Configs
+## Server Configs
 
 nginx configuration is stored in `/etc/nginx/sites-enabled/`:
 
@@ -28,6 +29,6 @@ The configuration files store both HTTP and HTTPS-based information.
 * [WoUSO 2012](https://wouso.cs.pub.ro/2012/)
 * [WoUSO 2013](https://wouso.cs.pub.ro/2013/)
 
-# WoUSO Framework Content
+## WoUSO Framework Content
 
 The user `wouso` from `wouso.cs.pub.ro` stores most of the content used for the games.
