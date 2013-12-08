@@ -47,7 +47,7 @@ As explained in the README file, the above entries are used for:
 
 * `backup/`: backup information
 * `backup.sql`: (RD: Why is this here? Shouldn't it be stored in the `backup/` folder?)
-* *.sh: scripts (RD: What does each script do? Wouldn't it be better if they were stored in a scripts/ folder?)
+* `*.sh`: scripts (RD: What does each script do? Wouldn't it be better if they were stored in a scripts/ folder?)
 * `wouso-content/`: Content outside of the actual game such as story and final quest scripts/checkers.
 * `wouso-extras/`: (RD: The README file says "Theme repo". What does that mean?)
 * `wouso-extras1/`: (RD: What is the difference between this and the above folder?)
