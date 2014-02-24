@@ -1,5 +1,6 @@
 Welcome to the wouso wiki!
 
+Check out our current plan (romanian): [[Plan-24.02.2014]]
 # API
 
 Read our api docs here: http://wouso.rosedu.org/api/. Request an API key by emailing us.
