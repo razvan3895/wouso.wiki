@@ -10,6 +10,7 @@ Read our api docs here: http://wouso.rosedu.org/api/. Request an API key by emai
 Project Manager: [@alexef](https://github.com/alexef)
 
 Core:
+* Nicu Bădescu [@badescunicu](https://github.com/badescunicu)
 * Vicențiu Ciorbaru [@cvicentiu](https://github.com/cvicentiu)
 * Alex Eftimie [@alexef](https://github.com/alexef)
 * Mihnea Dobrescu-Balaur [@mihneadb](https://github.com/mihneadb)
@@ -22,4 +23,4 @@ Contributors:
 * Alexandru Ciprian Fărcășanu [@ciprianf](https://github.com/ciprianf)
 * Dan Șerban [@dserban](https://github.com/dserban)
 * Alex Tomescu [@TomyRO](https://github.com/TomyRO)
-* and many others: [@anaion](https://github.com/anaion), [@andreip](https://github.com/andreip), [@palcu](https://github.com/palcu)
+* and many others: [@anaion](https://github.com/anaion), [@andreip](https://github.com/andreip), [@palcu](https://github.com/palcu), [@victor-ciurel](https://github.com/victor-ciurel)
