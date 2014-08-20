@@ -12,7 +12,7 @@ Groups may be used for:
   * providing a sense of being a part of a team
   * group-based games inside wouso
 
-# Groups and Group Types
+## Groups and Group Types
 
 A group type marks a criteria for creating groups. For example a group type may be _country_ while groups of _country_ group type would be _England_, _France_, _Germany_. A group type may be _race_ while groups of the _race_ group type would be _human_, _orc_, _elf_, _undead_. A group type may be _house_ while groups of the _house_ group type would be _Lannister_, _Stark_, _Tyrell_. Each group must have a group type.
 
@@ -45,7 +45,7 @@ For the above, example we would have the following hierarchies for group types a
                              |
                              +----- Demoniac (type: faction)
 
-# Actions on Group Types
+## Actions on Group Types
 
 Actions on group types may only be undertaken by a privileged role. These actions could be:
 
@@ -67,7 +67,7 @@ Actions on group types may only be undertaken by a privileged role. These action
 
     A group type may only be removed if there is no instance of a group of this group type. This is also the case for group type attributes.
 
-# Actions on Groups
+## Actions on Groups
 
 Actions on groups may or not require a privileged role. These actions may be:
 
