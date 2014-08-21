@@ -74,3 +74,72 @@ Constrains are implemented and then customized to the priviliged user to be atta
 ## Triggers
 
 Triggers are actions that take place when a certain condition is met. There may be player triggers (when a player completes a quest in a given time, when a player reaches a certain level), or game triggers (when a quest ends, when a certain day in a game is reached). A trigger is made of two components: a condition and an action. Triggers are the basis for gaining skills and achivements, though they may be used for other items as well.
+
+## Actions on Modifiers
+
+Modifiers may be added, removed, changed or used during the game. The actions are listed below.
+
+1. Create a modifier item
+
+    A modifier item may only be created by a privileged user. This item may be any type of modifier (spell, artifact, skill, badges, achievements). A user would provide:
+    * the item name
+    * the item description
+    * the item icon
+    * the item type (if any)
+    * whether the item is available in game
+    * list of effects the item would have on the user: select an effect formula and then customize it for the game
+    * list of constrains for acquiring the item
+
+2. Edit item
+
+    Editing the item points the user to a screen that allows him to update any of the above attributes. He may remove or add certain effects or constrains.
+
+3. Remove item
+
+    When an item is removed it will no longer be available in the game. All constrains and effects are removed as well.
+
+4. View item
+
+    Any type of user may view the item and its characteristics: all attributes from above.
+
+5. Acquire item
+
+    A player may acquire an item provided all constrains are satisfied. This is only available for spell scrolls and artifacts.
+
+6. Sell item
+
+    A given item possessed by a player may be sold, if the interface allows this.
+
+7. Use item
+
+    After acquiring an item, a player may use the item. Specific use for the item is only available for spell scrolls. Artifacts and skills are "used" the moment they are acquired/gained, and badges and achievements have no effects, so there is no use action.
+
+## Actions on Effects and Constrains
+
+Effects and constrains are to be implemented as formulas. The game defines a set of possible effects and constrains and computation formulas for them, similar to any other formula. For each to be implemented, one would define, in the source code, the following:
+* constrain/effect name (identifier: _chall-points-bonus_, _resource1-cost_, _minimum-level_)
+* constrain/effect description
+* constrain/effect type (if applicable)
+* constrain/effect owners (where it is applicable: _spell_, _artifact_)
+* constrain/effect default expression (for example: _30*{level}_, _5_, _300-2*{level}_)
+
+Inside the source code implementation, one would implemented the apply method, where the actual expression would be applied and the result is provided in the return value. Each time a spell is cast, or an artifact is acquired the apply method of its effects will be called. Each time a user wants to acquire a an artifact or a spell scroll the constrains must be met.
+
+Effects and constrains are not visible in any way to the unprivileged user, except for the description of the artifact, skill or spell scroll.
+
+To privileged users, effects and constrain instances may be added or removed from modifier items. When adding or editing an effect (from the create or remove screen for modifier items), one would select an effect that is owned by the modifier type and then be able to alter its expression.
+
+## Actions on Triggers
+
+Triggers are quite to similar to effects. Triggers are the mapping of an effect to a specific situation. One may consider the casting of a spell to be a trigger. Any running of an effect is cause by a trigger.
+
+A trigger is implemented in a certain area of code such that, when that area is reached, provided the trigger is active, its effect will be applied. The condition/code placing of the trigger is predefined in the implementation; it is identified by an identifier string. Initially there is no effect attached to it: the trigger is disabled.
+
+In Control Panel the privileged user may enable a trigger by providing an effect to it. One may provide multiple effects to a trigger by enabling the trigger multiple times. For example, if the user wishes to enable a trigger that delivers gold to all users in a given day, one would:
+* select the _on day each player_ trigger
+* fill the trigger expression with the day
+* select the effect _give gold_ and fill its expression
+
+At the beginning the trigger implemented in game would be inspected. If that particular day is reached gold is delivered to all players.
+
+Triggers may be enabled on a per-game basis, for example one could add specific triggers only for the quest game, or only for the challenge game.
