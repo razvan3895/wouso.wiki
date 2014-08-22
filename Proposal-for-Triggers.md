@@ -4,7 +4,7 @@ You may think of triggers as hooks in the code. When ever an event occurs, the h
 
 Triggers are connected to effects. Triggers are the mapping of an effect to a specific situation/condition. One may consider the casting of a spell to be a trigger. Any running of an effect is caused by a trigger.
 
-# Implementing Triggers
+## Implementing Triggers
 
 There should be a Trigger top-level class/model that defines what a trigger should look like. Each instance of the class would be an actual trigger to be used in the code, identified by a given string.
 
