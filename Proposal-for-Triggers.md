@@ -2,20 +2,61 @@ Triggers are actions that take place when a certain condition is met. There may 
 
 You may think of triggers as hooks in the code. When ever an event occurs, the hook/trigger is "triggered" and its effect is applied.
 
-## Actions on Triggers
-
 Triggers are connected to effects. Triggers are the mapping of an effect to a specific situation/condition. One may consider the casting of a spell to be a trigger. Any running of an effect is caused by a trigger.
 
-A trigger is implemented, similarly to a hook, in a certain area of code such that, when that area is reached, provided the trigger is active, its effect will be applied. The condition/code placing of the trigger is predefined in the implementation; it is identified by an identifier string. Initially there is no effect attached to it: the trigger is disabled.
+# Implementing Triggers
 
-In Control Panel the privileged user may enable a trigger by providing an effect to it. One may provide multiple effects to a trigger by enabling the trigger multiple times. For example, if the user wishes to enable a trigger that delivers gold to all users in a given day, one would:
-* select the _on-day-any-player_ trigger
-* fill the trigger expression with the day
-* select the effect _give-resource_ and fill its expression
+There should be a Trigger top-level class/model that defines what a trigger should look like. Each instance of the class would be an actual trigger to be used in the code, identified by a given string.
 
-At the beginning of the day the implementation would check the _on-day-any-player_ triggers (there may be multiple such triggers). If that particular day is reached, the _give-resource_ effect is run, delivered the given resource amount to all players.
+The trigger action is implemented, similarly to a hook, in a certain area of code. When that area is reached, the instances of triggers identified by a string are searched and their effects are applied. The condition/code placing of the trigger is predefined in the implementation. Initially there are no trigger instances so no effects are applied when particular trigger areas are reached.
 
-Triggers may be enabled on a per-game basis, for example one could add specific triggers only for the quest game, or only for the challenge game.
+The Trigger class would consist of the following attributes:
+    * name: a unique name/identifier of a trigger
+    * description: a description of the event/condition that enables the trigger to get trigged
+    * expression: an expression of the trigger condition; for example, the user may need to supply the player level the player must have in order for the trigger to run
+    * list of effects (most of the time there would be a single one): what are the effects of running a trigger
+
+There would be a single method:
+   * run: go through list of effects and apply them
+
+## Actions on Triggers
+
+Triggers may be added, removed and edited only by the priviliged user.
+
+The entire list of trigger identifiers is defined in the code and is available to the Control Panel interface where the privileged user may manage triggers. An element of the list consists of the its identifier and a expression with items to be defined when a trigger instance is added.
+
+Triggers may be added on a per-game basis, for example one could add specific triggers only for the quest game, or only for the challenge game. Adding or editing them will happen through the game interface in Control Panel. Or triggers may also be added in a general interface; per-game triggers may also be added in the general interface, by mentioning the game id in the expression (for example the quest id). Some triggers (for example the _on-day-any-player_ trigger) may only be managed from the general interface, since they aren't particular to a given game.
+
+1. Add trigger
+
+    Adding a triggers means first selecting a trigger identifier. After this the player can see the description and then provide two types of elements:
+    * the trigger expression
+    * the list of effects (that may have expressions to be filled themselves)
+
+    When adding a trigger, a privileged user may select a trigger identifier multiple times and add it; obviously the trigger expression or the list of effects would be different (possibly both).
+
+2. Edit trigger
+
+    When editing a trigger, the privileged user may update the expression or may add or remove effects, or she may edit the effects.
+
+3. Remove trigger
+
+    Removing a trigger requires no precondition. Its effects are removed together with it.
+
+4. List triggers
+
+    Browse through all triggers added and show a table with all of them. Column tables would be attribuges of triggers: identifier, description, expression, list of effects.
+
+### Example of Adding a Trigger
+
+As an example, let's consider that, inside the implementation an entry would be: ("_on-day-any-player_", "_On given day apply effects on any player in the game._"_%day%_", "_2014-12-25_"). This means that when a player want to add a trigger he may select the _on-day-any-player_ identifier. He would then be prompted to provide the day where the trigger effects will take place; the default value for the day would be Christmas day.
+
+In detail, if the user wishes to add a trigger that delivers gold to all users in a given day, one would:
+* select the _on-day-any-player_ trigger identifier string; this is mapped internally (in the implementation) with the _%day%_ expression
+* fill the expression field with the day
+* select the effect _give-resource_ and fill the effect expression field
+
+At the beginning of the day the implementation would check the _on-day-any-player_ triggers (there may be multiple such triggers). If that particular day is reached, the _give-resource_ effect is run, delivering the given resource amount to all players.
 
 ## Sample Triggers
 
