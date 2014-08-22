@@ -1,8 +1,8 @@
-This is a proposal regardind modifiers in wouso. Modifiers are items that modify game mechanics in our way or the other by affecting players. We call the consequences of using modifiers on players "effect". A modifier has a given effect on one or more players.
+This is a proposal regarding modifiers in wouso. Modifiers are items that modify game mechanics in our way or the other by affecting players. We call the consequences of using modifiers on players "effect". A modifier has a given effect on one or more players.
 
 Different types of modifiers should be implemented in the wouso engine and then enabled in the configuration of an instance. A new type of modifier may be added to the game by implementing it and the enabling it through the Control Panel.
 
-We call modifier a category of ways to modify game mechanics (e.g. spells, artifacts, skills, achivements) and we call item an instance of a modifier (e.g. **a** specific spell, **a** specific artifact, **a** specific skill). Note that item may not be a "physical" object; for example a skill is a player ability, not something he holds. But we will use the term item for simplicity.
+We call modifier a category of ways to modify game mechanics (e.g. spells, artifacts, skills, achievements) and we call item an instance of a modifier (e.g. **a** specific spell, **a** specific artifact, **a** specific skill). Note that item may not be a "physical" object; for example a skill is a player ability, not something he holds. But we will use the term item for simplicity.
 
 ## Implementing Modifiers
 
@@ -16,7 +16,7 @@ Attributes would be:
   * icon: an image/graphical representation of the item
   * type: a type for the item (for example, if something a player would wear items their type be: armor, ring, amulet, helmet, gloves, boots etc.)
   * available: item is available for use
-  * list of constrains: what constrains should be satisfied in order for the player to use the item (price, level requirement, game history)
+  * list of constraints: what constraints should be satisfied in order for the player to use the item (price, level requirement, game history)
   * list of effects (most of the time there would be a single one): what effects does the item have on the player it is cast upon (the current player or another)
 
 Methods would be:
@@ -37,7 +37,7 @@ Depending on the game "master", multiple types of modifiers may be implemented. 
 
 2. Spell scrolls
 
-    A spell scroll is an item that may be used by a player cast positive effects on himself or an ally, or to cast negative effects on an enemy for a limited ammount of time. Spell scrolls are usually bought.
+    A spell scroll is an item that may be used by a player cast positive effects on himself or an ally, or to cast negative effects on an enemy for a limited amount of time. Spell scrolls are usually bought.
 
     The cast action is called by the player holding the spell scroll. The uncast action does nothing.
 
@@ -53,27 +53,27 @@ Depending on the game "master", multiple types of modifiers may be implemented. 
 
 5. Achievements
 
-    Achivements are a recognition of a rather spectacular action such as winning a streak of 5 challenges, completing the quest in less than quarter of a time or others. Similar to a badge an achievement has no effect on a player than being displayed in her player profile. Achivements are part of that player's history and may not be removed.
+    Achievements are a recognition of a rather spectacular action such as winning a streak of 5 challenges, completing the quest in less than quarter of a time or others. Similar to a badge an achievement has no effect on a player than being displayed in her player profile. Achievements are part of that player's history and may not be removed.
 
 ## Effects
 
-Effects are the updates to a player's stats or game behavior, caused by modifiers. For example an artifact worn by a player could have the effect of allowing him to get 50% bonus when answring a question of day; or a spell cast on player could have the effect of disabling him the ability to run challenges; or a skill of a player may allow her to get an extra question when running a challenge.
+Effects are the updates to a player's stats or game behavior, caused by modifiers. For example an artifact worn by a player could have the effect of allowing him to get 50% bonus when answering a question of day; or a spell cast on player could have the effect of disabling him the ability to run challenges; or a skill of a player may allow her to get an extra question when running a challenge.
 
-Effects are described by formulas, dubbed "Effects Formulas". These formulas are basically implemented in game, and the privileged user may customize some terms in the formulas (e.g. provide $perc bonus, and costumize $perc to be either 25% or 50%).
+Effects are described by formulas, dubbed "Effects Formulas". These formulas are basically implemented in game, and the privileged user may customize some terms in the formulas (e.g. provide $perc bonus, and costomize $perc to be either 25% or 50%).
 
 Effects are enabled and customized in game and then attached to a modifier item. A modifier item may use multiple effects, though it would mostly be a single one, to keep things simple.
 
-## Constrains
+## Constraints
 
-Contrains are requirements that a player should satisfy in order to get an item. Such constrains may be the item cost, level requirement, actions in player history, the presence of items in player profile.
+Constraints are requirements that a player should satisfy in order to get an item. Such constraints may be the item cost, level requirement, actions in player history, the presence of items in player profile.
 
-Constrains may also be implemented in a formula fashion, similar to effects.
+Constraints may also be implemented in a formula fashion, similar to effects.
 
-Constrains are implemented and then customized to the priviliged user to be attached to a given item.
+Constraints are implemented and then customized to the privileged user to be attached to a given item.
 
 ## Triggers
 
-Triggers are actions that take place when a certain condition is met. There may be player triggers (when a player completes a quest in a given time, when a player reaches a certain level), or game triggers (when a quest ends, when a certain day in a game is reached). A trigger is made of two components: a condition and an action. Triggers are the basis for gaining skills and achivements, though they may be used for other items as well.
+Triggers are actions that take place when a certain condition is met. There may be player triggers (when a player completes a quest in a given time, when a player reaches a certain level), or game triggers (when a quest ends, when a certain day in a game is reached). A trigger is made of two components: a condition and an action. Triggers are the basis for gaining skills and achievements, though they may be used for other items as well.
 
 ## Actions on Modifiers
 
@@ -88,15 +88,15 @@ Modifiers may be added, removed, changed or used during the game. The actions ar
     * the item type (if any)
     * whether the item is available in game
     * list of effects the item would have on the user: select an effect formula and then customize it for the game
-    * list of constrains for acquiring the item
+    * list of constraints for acquiring the item
 
 2. Edit item
 
-    Editing the item points the user to a screen that allows him to update any of the above attributes. He may remove or add certain effects or constrains.
+    Editing the item points the user to a screen that allows him to update any of the above attributes. He may remove or add certain effects or constraints.
 
 3. Remove item
 
-    When an item is removed it will no longer be available in the game. All constrains and effects are removed as well.
+    When an item is removed it will no longer be available in the game. All constraints and effects are removed as well.
 
 4. View item
 
@@ -104,7 +104,7 @@ Modifiers may be added, removed, changed or used during the game. The actions ar
 
 5. Acquire item
 
-    A player may acquire an item provided all constrains are satisfied. This is only available for spell scrolls and artifacts.
+    A player may acquire an item provided all constraints are satisfied. This is only available for spell scrolls and artifacts.
 
 6. Sell item
 
@@ -114,20 +114,20 @@ Modifiers may be added, removed, changed or used during the game. The actions ar
 
     After acquiring an item, a player may use the item. Specific use for the item is only available for spell scrolls. Artifacts and skills are "used" the moment they are acquired/gained, and badges and achievements have no effects, so there is no use action.
 
-## Actions on Effects and Constrains
+## Actions on Effects and Constraints
 
-Effects and constrains are to be implemented as formulas. The game defines a set of possible effects and constrains and computation formulas for them, similar to any other formula. For each to be implemented, one would define, in the source code, the following:
-* constrain/effect name (identifier: _chall-points-bonus_, _resource1-cost_, _minimum-level_)
-* constrain/effect description
-* constrain/effect type (if applicable)
-* constrain/effect owners (where it is applicable: _spell_, _artifact_)
-* constrain/effect default expression (for example: _30*{level}_, _5_, _300-2*{level}_)
+Effects and constraints are to be implemented as formulas. The game defines a set of possible effects and constraints and computation formulas for them, similar to any other formula. For each to be implemented, one would define, in the source code, the following:
+* constraint/effect name (identifier: _chall-points-bonus_, _resource1-cost_, _minimum-level_)
+* constraint/effect description
+* constraint/effect type (if applicable)
+* constraint/effect owners (where it is applicable: _spell_, _artifact_)
+* constraint/effect default expression (for example: _30*{level}_, _5_, _300-2*{level}_)
 
-Inside the source code implementation, one would implemented the apply method, where the actual expression would be applied and the result is provided in the return value. Each time a spell is cast, or an artifact is acquired the apply method of its effects will be called. Each time a user wants to acquire a an artifact or a spell scroll the constrains must be met.
+Inside the source code implementation, one would implemented the apply method, where the actual expression would be applied and the result is provided in the return value. Each time a spell is cast, or an artifact is acquired the apply method of its effects will be called. Each time a user wants to acquire a an artifact or a spell scroll the constraints must be met.
 
-Effects and constrains are not visible in any way to the unprivileged user, except for the description of the artifact, skill or spell scroll.
+Effects and constraints are not visible in any way to the unprivileged user, except for the description of the artifact, skill or spell scroll.
 
-To privileged users, effects and constrain instances may be added or removed from modifier items. When adding or editing an effect (from the create or remove screen for modifier items), one would select an effect that is owned by the modifier type and then be able to alter its expression.
+To privileged users, effects and constraint instances may be added or removed from modifier items. When adding or editing an effect (from the create or remove screen for modifier items), one would select an effect that is owned by the modifier type and then be able to alter its expression.
 
 ## Actions on Triggers
 
