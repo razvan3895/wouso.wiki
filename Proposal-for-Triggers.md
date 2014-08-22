@@ -11,13 +11,13 @@ There should be a Trigger top-level class/model that defines what a trigger shou
 The trigger action is implemented, similarly to a hook, in a certain area of code. When that area is reached, the instances of triggers identified by a string are searched and their effects are applied. The condition/code placing of the trigger is predefined in the implementation. Initially there are no trigger instances so no effects are applied when particular trigger areas are reached.
 
 The Trigger class would consist of the following attributes:
-    * name: a unique name/identifier of a trigger
-    * description: a description of the event/condition that enables the trigger to get trigged
-    * expression: an expression of the trigger condition; for example, the user may need to supply the player level the player must have in order for the trigger to run
-    * list of effects (most of the time there would be a single one): what are the effects of running a trigger
+* name: a unique name/identifier of a trigger
+* description: a description of the event/condition that enables the trigger to get trigged
+* expression: an expression of the trigger condition; for example, the user may need to supply the player level the player must have in order for the trigger to run
+* list of effects (most of the time there would be a single one): what are the effects of running a trigger
 
 There would be a single method:
-   * run: go through list of effects and apply them
+* run: go through list of effects and apply them
 
 ## Actions on Triggers
 
