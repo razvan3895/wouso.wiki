@@ -1,17 +1,19 @@
-Triggers are actions that take place when a certain condition is met. There may be player triggers (when a player completes a quest in a given time, when a player reaches a certain level), or game triggers (when a quest ends, when a certain day in a game is reached). A trigger is made of two components: a condition and an action. Triggers are the basis for gaining skills and achievements, though they may be used for other items as well.
+Triggers are actions that take place when a certain condition is met. There may be player triggers (when a player collects a certain type of resource, when a player reaches a certain level), general triggers (when a certain day in a game is reached) or game triggers (when a quest ends, when a challenge is run). A trigger is made of two components: a condition and an action. Triggers are the basis for gaining skills, badges and achievements, though they may be used for other items as well.
+
+You may think of triggers as hooks in the code. When ever an event occurs, the hook/trigger is "triggered" and its effect is applied.
 
 ## Actions on Triggers
 
-Triggers are quite to similar to effects. Triggers are the mapping of an effect to a specific situation. One may consider the casting of a spell to be a trigger. Any running of an effect is cause by a trigger.
+Triggers are connected to effects. Triggers are the mapping of an effect to a specific situation/condition. One may consider the casting of a spell to be a trigger. Any running of an effect is caused by a trigger.
 
-A trigger is implemented in a certain area of code such that, when that area is reached, provided the trigger is active, its effect will be applied. The condition/code placing of the trigger is predefined in the implementation; it is identified by an identifier string. Initially there is no effect attached to it: the trigger is disabled.
+A trigger is implemented, similarly to a hook, in a certain area of code such that, when that area is reached, provided the trigger is active, its effect will be applied. The condition/code placing of the trigger is predefined in the implementation; it is identified by an identifier string. Initially there is no effect attached to it: the trigger is disabled.
 
 In Control Panel the privileged user may enable a trigger by providing an effect to it. One may provide multiple effects to a trigger by enabling the trigger multiple times. For example, if the user wishes to enable a trigger that delivers gold to all users in a given day, one would:
-* select the _on day each player_ trigger
+* select the _on-day-any-player_ trigger
 * fill the trigger expression with the day
-* select the effect _give gold_ and fill its expression
+* select the effect _give-resource_ and fill its expression
 
-At the beginning the trigger implemented in game would be inspected. If that particular day is reached gold is delivered to all players.
+At the beginning of the day the implementation would check the _on-day-any-player_ triggers (there may be multiple such triggers). If that particular day is reached, the _give-resource_ effect is run, delivered the given resource amount to all players.
 
 Triggers may be enabled on a per-game basis, for example one could add specific triggers only for the quest game, or only for the challenge game.
 
