@@ -55,22 +55,6 @@ Depending on the game "master", multiple types of modifiers may be implemented. 
 
     Achievements are a recognition of a rather spectacular action such as winning a streak of 5 challenges, completing the quest in less than quarter of a time or others. Similar to a badge an achievement has no effect on a player than being displayed in her player profile. Achievements are part of that player's history and may not be removed.
 
-## Effects
-
-Effects are the updates to a player's stats or game behavior, caused by modifiers. For example an artifact worn by a player could have the effect of allowing him to get 50% bonus when answering a question of day; or a spell cast on player could have the effect of disabling him the ability to run challenges; or a skill of a player may allow her to get an extra question when running a challenge.
-
-Effects are described by formulas, dubbed "Effects Formulas". These formulas are basically implemented in game, and the privileged user may customize some terms in the formulas (e.g. provide $perc bonus, and customize $perc to be either 25% or 50%).
-
-Effects are enabled and customized in game and then attached to a modifier item. A modifier item may use multiple effects, though it would mostly be a single one, to keep things simple.
-
-## Constraints
-
-Constraints are requirements that a player should satisfy in order to get an item. Such constraints may be the item cost, level requirement, actions in player history, the presence of items in player profile.
-
-Constraints may also be implemented in a formula fashion, similar to effects.
-
-Constraints are implemented and then customized to the privileged user to be attached to a given item.
-
 ## Actions on Modifiers
 
 Modifiers may be added, removed, changed or used during the game. The actions are listed below.
@@ -109,18 +93,3 @@ Modifiers may be added, removed, changed or used during the game. The actions ar
 7. Use item
 
     After acquiring an item, a player may use the item. Specific use for the item is only available for spell scrolls. Artifacts and skills are "used" the moment they are acquired/gained, and badges and achievements have no effects, so there is no use action.
-
-## Actions on Effects and Constraints
-
-Effects and constraints are to be implemented as formulas. The game defines a set of possible effects and constraints and computation formulas for them, similar to any other formula. For each to be implemented, one would define, in the source code, the following:
-* constraint/effect name (identifier: _chall-points-bonus_, _resource1-cost_, _minimum-level_)
-* constraint/effect description
-* constraint/effect type (if applicable)
-* constraint/effect owners (where it is applicable: _spell_, _artifact_)
-* constraint/effect default expression (for example: _30*{level}_, _5_, _300-2*{level}_)
-
-Inside the source code implementation, one would implemented the apply method, where the actual expression would be applied and the result is provided in the return value. Each time a spell is cast, or an artifact is acquired the apply method of its effects will be called. Each time a user wants to acquire a an artifact or a spell scroll the constraints must be met.
-
-Effects and constraints are not visible in any way to the unprivileged user, except for the description of the artifact, skill or spell scroll.
-
-To privileged users, effects and constraint instances may be added or removed from modifier items. When adding or editing an effect (from the create or remove screen for modifier items), one would select an effect that is owned by the modifier type and then be able to alter its expression.
