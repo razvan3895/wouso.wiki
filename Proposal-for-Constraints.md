@@ -27,11 +27,11 @@ The privileged user may do the following actions:
 
 1. Add constraint
 
-    Adding a constraint means first selecting a constraint identifier. After this the player can see the description a single set of elements, those required by the constraint expression. It may so be that there is no element to be filled.
+    Adding a constraint means first selecting a constraint identifier. After this the player can see the description and fill a set of elements, those required by the constraint expression. It may so be that there is no element to be filled.
 
 2. Edit constraint
 
-    When editing a constraint, the privileged user may update the expression.
+    When editing a constraint, the privileged user may update the elements in the expression.
 
 3. Remove constraint
 
@@ -39,7 +39,7 @@ The privileged user may do the following actions:
 
 ## Sample Constraints
 
-Below is an initial set of constraint types. Each item show the item name, the description, expression and owner; default values should be configured per-game.
+Below is an initial set of constraint types. Each shows the item name, the description, expression and owner.
 
 1. _player-level-above_
     * description: _Check player level is above configuration provided level_
