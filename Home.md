@@ -12,6 +12,7 @@ Project Manager: [@alexef](https://github.com/alexef)
 Core:
 * Nicu Bădescu [@badescunicu](https://github.com/badescunicu)
 * Iulian-Gabriel Radu [@iulianR](https://github.com/iulianR)
+* Gabriel-Cristian Ivașcu [@Gabriel59](https://github.com/Gabriel59)
 * Vicențiu Ciorbaru [@cvicentiu](https://github.com/cvicentiu)
 * Alex Eftimie [@alexef](https://github.com/alexef)
 * Mihnea Dobrescu-Balaur [@mihneadb](https://github.com/mihneadb)
