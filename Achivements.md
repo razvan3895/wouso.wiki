@@ -19,3 +19,5 @@ Achievements are used to signal breakthroughs done by the player and reward him/
 | ach-chall-10-a-day | Maverick | Play a total of 10 challenges in a day |
 | ach-spell-5 | Illidan | Be affected by 5 spells simultaneously |
 | ach-head-start | HeadStart | Log in the head start period |
+| ach-quiz-max | Dexter | Get maximum points from the first try on a lesson quiz |
+| ach-10-quiz-max | Mandark | Get maximum points for 10 lesson quizzes |
