@@ -25,6 +25,7 @@ How much gold you acquire is defined by in-game formulas. Gold can be achieved i
 * getting to a new level inside the game
 * completing a quiz
 * doing outside game actions and being awarded karma points
+* proposing in game questions that are accepted
 
 Gold can be spent on:
 * spells
