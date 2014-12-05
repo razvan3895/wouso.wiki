@@ -19,5 +19,12 @@ Achievements are used to signal breakthroughs done by the player and reward him/
 | ach-chall-10-a-day | Maverick | Play a total of 10 challenges in a day |
 | ach-spell-5 | Illidan | Be affected by 5 spells simultaneously |
 | ach-head-start | HeadStart | Log in the head start period |
-| ach-quiz-max | Dexter | Get maximum points from the first try on a lesson quiz |
-| ach-10-quiz-max | Mandark | Get maximum points for 10 lesson quizzes |
+| ach-lesson-quiz-max | Dexter | Get maximum points from the first try on a lesson quiz |
+| ach-10-lesson-quiz-max | Mandark | Get maximum points for 10 lesson quizzes |
+| ach-quiz-max | Braniac | Get maximum points for a normal quiz |
+| ach-quiz-fast-start | Vanellope | Start a normal quiz 10 minutes after it has been activated |
+| ach-quiz-max-fast-end | Blue Gene | Get maximum points for a quiz (irrespective of lesson or normal) in less than 10 seconds per question |
+| ach-auth-week | Omnius | Authenticate daily for a given week |
+| ach-auth-month | Erasmus | Authenticate daily for a given month (January, February etc.) |
+| ach-5-proposed | Prometheus | Have 5 proposed questions accepted in the game |
+| ach-5-gravatar | Morph | Use Gravatar for picture profile |
