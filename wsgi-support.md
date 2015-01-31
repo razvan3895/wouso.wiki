@@ -51,7 +51,9 @@ Instructions on making this happen are adapted from [this article](http://uwsgi-
 
 ### Initial uWSGI Configuration
 
-You should first configure uWSGI to start with its process manager. To do that, go to the `scripts/uwsgi/` subfolder in the repository and update the `startup-script` and `wouso_uwsgi.ini` files. You need to fill several paths, the one marked with `TODO`. Please check the `sample `sample-startup-script` and `sample_wouso_uwsgi.ini` files for filled examples of those files.
+You should first configure uWSGI to start with its process manager. To do that, go to the `scripts/uwsgi/` subfolder in the repository and update the `startup-script` and `wouso_uwsgi.ini` files. You need to fill several paths, the one marked with `TODO`.
+
+Please check the `sample `sample-startup-script` and `sample_wouso_uwsgi.ini` files for filled examples of those files. Be advised that the `sample_wouso_uwsgi.ini` file has been tested against an SQLite setup. As such the `chdir` variable points to the `wouso/' subfolder (where the database file `data.db` is located) and the `module` variable is now simply `wsgi`, not `wouso.wsgi` since we already are part of the `wouso` folder.
 
 After filling those two files, you may now run the `startup-script` file and get an output similar to the one below:
 
@@ -80,6 +82,27 @@ After filling those two files, you may now run the `startup-script` file and get
     spawned uWSGI worker 9 (pid: 8813, cores: 1)
     spawned uWSGI worker 10 (pid: 8814, cores: 1)
 
+You'll also know this works by the presence of a socket file (`wouso.sock`) in your wouso (top-level) folder:
+
+    razvan@einherjar:~/projects/rosedu/wouso/wouso-razvand-fork.git/scripts/uwsgi$ ls -l ../../wouso.sock 
+    srw-rw-rw- 1 razvan razvan 0 Jan 31 22:21 ../../wouso.sock
+
 ### Configuring Nginx
 
 We require a web server that receives user requests and then passes them on to the uWSGI server processes. We will use [Nginx](http://nginx.org/).
+
+First step is to install `nginx`. On a Debian-based system you would issue the command
+
+   sudo apt-get -y install nginx
+
+The configuration for `nginx` happens in the `/etc/nginx` folder.
+
+You'll then neeed to create an `nginx` configuration. At its simplest, you can update the `/etc/nginx/sites-available/default` file with the contents of the file `scripts/uwsgi/nginx/nginx-config` in the repository. You would need to update the values inside that file accordingly; you may look at the `scripts/uwsgi/nginx/sample-nginx-config` file for an example.
+
+After that, with the uWSGI server processes, you would restart `nginx`:
+
+    sudo service nginx restart
+
+and then point your browser the to the URL `http://localhost`.
+
+Be advised that it's not secure to point your web server to a local configuration file such as `uwsgi_params`. It would be best to place that in a folder where an unprivileged user can' update it.
