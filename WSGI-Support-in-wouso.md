@@ -105,7 +105,7 @@ After that, with the uWSGI server processes, you would restart `nginx`:
 
 and then point your browser the to the URL `http://localhost`.
 
-Be advised that it's not secure to point your web server to a local configuration file such as `uwsgi_params`. It would be best to place that in a folder where an unprivileged user can' update it.
+Be advised that it's not secure to point your web server to a local configuration file such as `uwsgi_params`. It would be best to place that in a folder where an unprivileged user can update it.
 
 ### Running uWSGI at Startup
 
@@ -116,3 +116,5 @@ The simplest way to do that is to add a line to the `/etc/rc.local` file, simila
     su - razvan -c 'nohup /home/razvan/projects/wouso-razvand-fork.git/scripts/uwsgi/startup-script > /home/razvan/projects/wouso-razvand-fork.git/uwsgi.log 2>&1 &'
 
 In the above line, we're switching to the `razvan` user and then running the startup script as a daemon process (using `nohup`). We're also redirecting any output from the server processes to a log file.
+
+With that line in place in the `/etc/rc.local` file, the uWSGI server processes wil run at startup time.
