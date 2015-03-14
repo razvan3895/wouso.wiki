@@ -4,7 +4,7 @@ Currently, WoUSO lacks real incentives to keep you playing and playing. One way 
 
 * the model must be a generic one - the engine has been ported to other applications and this feature could easily become handy in those projects too
 
-* they have to be flexible items - allow them to be upgraded in tiers. The inferior classes would be the foundation of the upper ones
+* they have to be flexible items - allow them to be upgraded in tiers. The inferior classes would be foundation for the upper ones
 
-* make them into modules that can later on be combined or directly into objects of their own
+* make them into modules that can later be combined or directly made into objects of their own
 
