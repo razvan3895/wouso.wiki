@@ -1,4 +1,4 @@
-# Team Weekly Quest - User Stories
+# Stories for the team system
 
 ### Brief description of the system
 
@@ -129,6 +129,8 @@ The **"Team Quest"** page is at the center of the system. Its display will vary 
 * The **player** is removed from the **team**.
 * The "Invitations" section is again visible.
 * The "Team Quest" page is refreshed.
+
+# Stories for the actual gameplay
 
 ### Starting a quest
 **Trigger:** A **player** / a **team** member wants to start the quest.
