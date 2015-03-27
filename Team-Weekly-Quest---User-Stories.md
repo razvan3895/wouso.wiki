@@ -101,7 +101,7 @@ The **"Team Quest"** page is at the center of the system. Its display will vary 
 * The **owner** finds the **player** in the list of requests and clicks "Accept".
 * If the **player** is already in a team at the time, the **owner** is given an error message saying "Player is already in a team." and is kept on the "Team Quest" page and the request is removed from the list.
 * If the **player** is not already in a team, he is added to the **owner**'s **team**.
-* If the **team** becomes full, the "Requests" section becomes invisible.
+* If the **team** becomes full, the "Requests" section is emptied and becomes invisible. 
 * The "Team Quest" page is refreshed.
 
 
@@ -145,7 +145,7 @@ The **"Team Quest"** page is at the center of the system. Its display will vary 
 
 
 ### Answering a question
-**Trigger:** A **player** / a **team** member wants to answer a question.
+**Trigger:** A **player** wants to answer a question.
 
 **Precondition:** The **player** / **player**'s **team** has started the quest.
 
@@ -165,15 +165,16 @@ The **"Team Quest"** page is at the center of the system. Its display will vary 
     
 
 
-### Finishing a level
+### Unlocking the final level
 **Trigger:** A **player** / a **team** answers the last active question of a level.
+
+**Precondition:** The **player** / **player**'s **team** has finished the last but one level.
 
 **Scenario:**
 
-* The **player** correctly answers the last question of a level.
-* The level section becomes invisible for all the members of the **team**.
-* If it is the case of the level before the final one, a new section called "Final Level" is created.
-* The **player** is redirected to the section of the next level.
+* The **player** correctly answers the last question of the last but one level.
+* The level sections become invisible for all the players of the team.
+* The **player** is redirected to the "Final Quest" page, where only the last question is.
 
 
 ### Finishing a quest
