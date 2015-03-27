@@ -116,6 +116,20 @@ The **"Team Quest"** page is at the center of the system. Its display will vary 
 * The "Team Quest" page is refreshed.
 
 
+### Kicking a player from your team
+**Trigger:** An **owner** wants to remove a **player** from his team. 
+
+**Precondition:** The **player** is in the **owner**'s team. 
+
+**Scenario:**
+
+* The **owner** clicks on "Team Quest".
+* The **owner** find the **player**'s name in the "Team Members" section and clicks "Kick".
+* The **owner** is asked to confirm his decision.
+* If the **owner** confirms, the **player** is removed from the team.
+* The "Team Quest" page is refreshed.
+
+
 ### Leaving a team
 **Trigger:** A **player** wants to leave a **team**. 
 
